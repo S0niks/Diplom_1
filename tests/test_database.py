@@ -1,55 +1,82 @@
 import pytest
 from praktikum.database import Database
-from praktikum.bun import Bun
-from praktikum.ingredient import Ingredient
 from praktikum.ingredient_types import INGREDIENT_TYPE_SAUCE, INGREDIENT_TYPE_FILLING
 
 
 class TestDatabase:
-    def test_available_buns_returns_correct_buns(self):
+
+    # Проверка количества булочек
+    def test_available_buns_returns_three_buns(self):
         db = Database()
         buns = db.available_buns()
-        
-        # Проверяем, что вернулся список из 3 булочек
         assert len(buns) == 3
-        
-        # Проверяем конкретные значения
-        assert buns[0].get_name() == "black bun"
-        assert buns[0].get_price() == 100
-        assert buns[1].get_name() == "white bun"
-        assert buns[1].get_price() == 200
-        assert buns[2].get_name() == "red bun"
-        assert buns[2].get_price() == 300
 
-    def test_available_ingredients_returns_correct_ingredients(self):
+    # Проверка названий булочек
+    @pytest.mark.parametrize("index, expected_name", [
+        (0, "black bun"),
+        (1, "white bun"),
+        (2, "red bun"),
+    ])
+    def test_available_buns_returns_correct_name_by_index(self, index, expected_name):
+        db = Database()
+        buns = db.available_buns()
+        assert buns[index].get_name() == expected_name
+
+    # Проверка цен булочек
+    @pytest.mark.parametrize("index, expected_price", [
+        (0, 100),
+        (1, 200),
+        (2, 300),
+    ])
+    def test_available_buns_returns_correct_price_by_index(self, index, expected_price):
+        db = Database()
+        buns = db.available_buns()
+        assert buns[index].get_price() == expected_price
+
+    # Проверка количества ингредиентов
+    def test_available_ingredients_returns_six_ingredients(self):
         db = Database()
         ingredients = db.available_ingredients()
-        
-        # Проверяем, что вернулся список из 6 ингредиентов
         assert len(ingredients) == 6
-        
-        # Соусы
-        assert ingredients[0].get_type() == INGREDIENT_TYPE_SAUCE
-        assert ingredients[0].get_name() == "hot sauce"
-        assert ingredients[0].get_price() == 100
-        
-        assert ingredients[1].get_type() == INGREDIENT_TYPE_SAUCE
-        assert ingredients[1].get_name() == "sour cream"
-        assert ingredients[1].get_price() == 200
-        
-        assert ingredients[2].get_type() == INGREDIENT_TYPE_SAUCE
-        assert ingredients[2].get_name() == "chili sauce"
-        assert ingredients[2].get_price() == 300
-        
-        # Начинки
-        assert ingredients[3].get_type() == INGREDIENT_TYPE_FILLING
-        assert ingredients[3].get_name() == "cutlet"
-        assert ingredients[3].get_price() == 100
-        
-        assert ingredients[4].get_type() == INGREDIENT_TYPE_FILLING
-        assert ingredients[4].get_name() == "dinosaur"
-        assert ingredients[4].get_price() == 200
-        
-        assert ingredients[5].get_type() == INGREDIENT_TYPE_FILLING
-        assert ingredients[5].get_name() == "sausage"
-        assert ingredients[5].get_price() == 300
+
+    # Проверка типов ингредиентов
+    @pytest.mark.parametrize("index, expected_type", [
+        (0, INGREDIENT_TYPE_SAUCE),
+        (1, INGREDIENT_TYPE_SAUCE),
+        (2, INGREDIENT_TYPE_SAUCE),
+        (3, INGREDIENT_TYPE_FILLING),
+        (4, INGREDIENT_TYPE_FILLING),
+        (5, INGREDIENT_TYPE_FILLING),
+    ])
+    def test_available_ingredients_returns_correct_type_by_index(self, index, expected_type):
+        db = Database()
+        ingredients = db.available_ingredients()
+        assert ingredients[index].get_type() == expected_type
+
+    # Проверка названий ингредиентов
+    @pytest.mark.parametrize("index, expected_name", [
+        (0, "hot sauce"),
+        (1, "sour cream"),
+        (2, "chili sauce"),
+        (3, "cutlet"),
+        (4, "dinosaur"),
+        (5, "sausage"),
+    ])
+    def test_available_ingredients_returns_correct_name_by_index(self, index, expected_name):
+        db = Database()
+        ingredients = db.available_ingredients()
+        assert ingredients[index].get_name() == expected_name
+
+    # Проверка цен ингредиентов
+    @pytest.mark.parametrize("index, expected_price", [
+        (0, 100),
+        (1, 200),
+        (2, 300),
+        (3, 100),
+        (4, 200),
+        (5, 300),
+    ])
+    def test_available_ingredients_returns_correct_price_by_index(self, index, expected_price):
+        db = Database()
+        ingredients = db.available_ingredients()
+        assert ingredients[index].get_price() == expected_price
