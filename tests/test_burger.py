@@ -119,7 +119,7 @@ class TestBurger:
         burger.add_ingredient(mock_ingredient)
         burger.get_price()
 
-        mock_bun.get_price.assert_called_once()
+        assert mock_bun.get_price.call_count == 1
 
     def test_get_price_calls_ingredient_get_price_once(self, mocker):
         mock_bun = mocker.Mock(spec=Bun)
@@ -132,7 +132,7 @@ class TestBurger:
         burger.add_ingredient(mock_ingredient)
         burger.get_price()
 
-        mock_ingredient.get_price.assert_called_once()
+        assert mock_ingredient.get_price.call_count == 1
 
     def test_get_price_returns_correct_sum_with_mocks(self, mocker):
         mock_bun = mocker.Mock(spec=Bun)
@@ -162,7 +162,7 @@ class TestBurger:
         burger.add_ingredient(mock_ingredient)
         burger.get_receipt()
 
-        mock_bun.get_name.assert_called()
+        assert mock_bun.get_name.call_count > 0
 
     def test_get_receipt_calls_ingredient_get_type(self, mocker):
         mock_bun = mocker.Mock(spec=Bun)
@@ -178,7 +178,7 @@ class TestBurger:
         burger.add_ingredient(mock_ingredient)
         burger.get_receipt()
 
-        mock_ingredient.get_type.assert_called()
+        assert mock_ingredient.get_type.call_count > 0
 
     def test_get_receipt_calls_ingredient_get_name(self, mocker):
         mock_bun = mocker.Mock(spec=Bun)
@@ -194,7 +194,7 @@ class TestBurger:
         burger.add_ingredient(mock_ingredient)
         burger.get_receipt()
 
-        mock_ingredient.get_name.assert_called()
+        assert mock_ingredient.get_name.call_count > 0
 
     def test_get_receipt_contains_bun_name(self, mocker):
         mock_bun = mocker.Mock(spec=Bun)
